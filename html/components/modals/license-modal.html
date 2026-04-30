@@ -1,0 +1,65 @@
+<!-- License Activation Modal -->
+<div id="license-modal-overlay" class="modal-overlay hidden">
+  <div class="modal license-modal">
+    <div class="modal-header">
+      <h2 data-i18n="modals.license.activateLicense">Activate License</h2>
+      <button id="close-license-modal" class="btn-icon">
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path d="M18 6L6 18M6 6L18 18" />
+        </svg>
+      </button>
+    </div>
+    <div class="license-modal-content">
+      <p
+        style="
+          color: var(--text-secondary);
+          margin-bottom: 1.5rem;
+          font-size: 0.9rem;
+        "
+      >
+        Enter your license key to unlock all Premium features.
+      </p>
+      <div class="form-group">
+        <label for="license-key-modal-input">License Key</label>
+        <input
+          type="text"
+          id="license-key-modal-input"
+          placeholder="XXXX-XXXX-XXXX-XXXX"
+          class="setting-input"
+          style="font-family: monospace; letter-spacing: 0.05em"
+        />
+      </div>
+      <div
+        class="modal-actions"
+        style="flex-direction: column; gap: 0.75rem; margin-top: 1.5rem"
+      >
+        <button
+          id="activate-license-modal-btn"
+          class="btn-primary"
+          style="width: 100%"
+        >
+          Activate License
+        </button>
+        <p
+          style="
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-align: center;
+          "
+        >
+          Don't have a license?
+          <a href="#" id="get-license-link" style="color: var(--accent-color)"
+            >Get Premium</a
+          >
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

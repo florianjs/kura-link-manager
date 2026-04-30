@@ -1,0 +1,169 @@
+<!-- Add Link Modal -->
+<div id="modal-overlay" class="modal-overlay hidden">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modal-title" data-i18n="modals.addLink.addNewLink">
+        Add New Link
+      </h2>
+      <button id="close-modal-btn" class="btn-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+    <form id="add-link-form">
+      <div class="modal-body">
+
+        <!-- Title -->
+        <div class="form-group">
+          <label for="link-title" data-i18n="modals.addLink.title">Title</label>
+          <input type="text" id="link-title" placeholder="e.g. GitHub" required />
+        </div>
+
+        <!-- URL -->
+        <div class="form-group" id="url-group">
+          <label for="link-url" data-i18n="modals.addLink.url">URL</label>
+          <div class="input-with-prefix">
+            <span class="input-prefix-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            </span>
+            <input type="url" id="link-url" placeholder="https://github.com" required class="has-prefix" />
+          </div>
+        </div>
+
+        <!-- Icon -->
+        <div class="form-group" id="icon-url-group">
+          <label>Icon <span class="label-optional">optional</span></label>
+          <div class="icon-picker-row">
+            <div class="icon-preview-wrap" id="icon-preview-wrap">
+              <img id="icon-preview-img" class="icon-preview-img" src="" alt="" />
+              <span id="icon-preview-emoji" class="icon-preview-emoji" style="display:none;"></span>
+            </div>
+            <input
+              type="text"
+              id="link-icon-url"
+              class="icon-url-input"
+              placeholder="Image URL or pick an emoji →"
+              autocomplete="off"
+            />
+            <button type="button" id="icon-cycle-btn" class="btn-icon" title="Try a different favicon source">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            </button>
+            <button type="button" id="icon-emoji-btn" class="btn-icon" title="Pick an emoji icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 13s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+            </button>
+          </div>
+          <div id="emoji-picker-panel" class="emoji-picker-panel" style="display:none;"></div>
+        </div>
+
+        <!-- Move to Folder (edit mode only) -->
+        <div class="form-group" id="move-folder-group" style="display:none;">
+          <label>Folder</label>
+          <div class="folder-picker-wrap">
+            <div class="folder-picker-input-row">
+              <span class="folder-picker-prefix-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+              </span>
+              <input
+                type="text"
+                id="move-folder-input"
+                placeholder="Root"
+                autocomplete="off"
+                role="combobox"
+                aria-expanded="false"
+                aria-haspopup="listbox"
+                aria-autocomplete="list"
+              />
+              <button type="button" id="folder-picker-chevron" class="btn-icon folder-picker-chevron" tabindex="-1">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+            </div>
+            <div id="folder-picker-dropdown" class="folder-picker-dropdown" role="listbox" style="display:none;">
+              <!-- populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Fill with AI (edit mode only, shown by JS) -->
+        <div id="ai-fill-group" style="display:none;">
+          <button type="button" id="ai-fill-btn" class="btn-ai-fill">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+            <span id="ai-fill-btn-text" data-i18n="modals.addLink.fillWithAI">Fill with AI</span>
+          </button>
+        </div>
+
+        <!-- Description -->
+        <div class="form-group" id="link-description-group">
+          <label for="link-description">Description <span class="label-optional">optional</span></label>
+          <textarea
+            id="link-description"
+            rows="2"
+            placeholder="A short description of this page…"
+          ></textarea>
+        </div>
+
+        <!-- Tags -->
+        <div class="form-group" id="link-tags-group">
+          <label>Tags <span class="label-optional">optional</span></label>
+          <div class="tags-input-wrap">
+            <div id="tags-chips" class="tags-chips"></div>
+            <input
+              type="text"
+              id="link-tags-input"
+              placeholder="Add a tag…"
+              autocomplete="off"
+            />
+          </div>
+          <p class="form-hint">Press <kbd>Enter</kbd> or <kbd>,</kbd> to add · click to remove</p>
+        </div>
+
+        <!-- Folder options (add/edit folder mode) -->
+        <div class="form-group checkbox-group" id="folder-options" style="display: none">
+          <div style="width: 100%">
+            <label class="checkbox-label" style="margin-bottom: 1rem">
+              <input type="checkbox" id="show-on-homepage" checked />
+              <span data-i18n="modals.addLink.showOnHomepage">Show on homepage</span>
+            </label>
+
+            <div id="section-width-options" style="display: none; margin-bottom: 1rem">
+              <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary); font-size: 0.85rem;" data-i18n="modals.addLink.sectionWidth">Section Width</label>
+              <div class="segmented-control" id="section-width-control">
+                <input type="radio" name="section-width" value="4" id="width-4" />
+                <label for="width-4">4</label>
+                <input type="radio" name="section-width" value="6" id="width-6" />
+                <label for="width-6">6</label>
+                <input type="radio" name="section-width" value="8" id="width-8" />
+                <label for="width-8">8</label>
+                <input type="radio" name="section-width" value="12" id="width-12" checked />
+                <label for="width-12">12</label>
+              </div>
+              <p class="form-hint">Grid columns (12 max). Use Edit Mode for precise control.</p>
+            </div>
+
+            <label for="folder-color" style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary); font-size: 0.85rem;" data-i18n="modals.addLink.color">Color</label>
+            <div class="color-picker" id="color-picker">
+              <input type="radio" name="folder-color" value="#3b82f6" id="c-blue" checked />
+              <label for="c-blue" style="background-color: #3b82f6"></label>
+              <input type="radio" name="folder-color" value="#ef4444" id="c-red" />
+              <label for="c-red" style="background-color: #ef4444"></label>
+              <input type="radio" name="folder-color" value="#10b981" id="c-green" />
+              <label for="c-green" style="background-color: #10b981"></label>
+              <input type="radio" name="folder-color" value="#f59e0b" id="c-yellow" />
+              <label for="c-yellow" style="background-color: #f59e0b"></label>
+              <input type="radio" name="folder-color" value="#8b5cf6" id="c-purple" />
+              <label for="c-purple" style="background-color: #8b5cf6"></label>
+              <input type="radio" name="folder-color" value="#ec4899" id="c-pink" />
+              <label for="c-pink" style="background-color: #ec4899"></label>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /.modal-body -->
+
+      <div class="modal-actions">
+        <button type="button" id="cancel-btn" class="btn-secondary" data-i18n="modals.addLink.cancel">Cancel</button>
+        <button type="submit" class="btn-primary" data-i18n="modals.addLink.save">Save</button>
+      </div>
+    </form>
+  </div>
+</div>

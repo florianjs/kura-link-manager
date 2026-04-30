@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New Tab</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/css/flag-icons.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="background-gradient" class="background-gradient"></div>
+    <video id="bg-video" class="bg-video" loop muted playsinline></video>
+    <div id="app">
+      <main class="container">
+        <header>
+          <div class="greeting">
+            <h1 id="greeting-text">Good morning</h1>
+            <div class="date-weather-row">
+              <p id="date-text">Monday, 29 November</p>
+            </div>
+            <div
+              id="world-clock-container"
+              style="
+                display: flex;
+                gap: 0.75rem;
+                margin-top: 1rem;
+                flex-wrap: wrap;
+              "
+            ></div>
+            <!-- Header Widgets Container (for header mode) -->
+            <div id="header-widgets" class="header-widgets-container">
+              <!-- Widgets will be rendered here in header mode -->
+            </div>
+          </div>
+        </header>
+
+        <!-- Navigation Bar -->
+        <nav class="nav-bar">
+          <div id="breadcrumbs" class="breadcrumbs">
+            <!-- Breadcrumbs will be injected here -->
+          </div>
+          <div class="actions">
+            <!-- Search Trigger -->
+            <button id="search-trigger" class="search-trigger" title="Search (⌘K)">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+              </svg>
+              <span class="search-trigger-label">Search</span>
+              <kbd class="search-trigger-kbd">⌘K</kbd>
+            </button>
+            <button id="add-folder-btn" class="btn-secondary btn-icon-only" title="New Folder">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <line
+                  x1="12"
+                  y1="11"
+                  x2="12"
+                  y2="17"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <line
+                  x1="9"
+                  y1="14"
+                  x2="15"
+                  y2="14"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <button id="add-link-btn" class="btn-primary btn-icon-only" title="Add Link">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M12 5V19M5 12H19"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </nav>
+
+        <!-- Top Sites Container -->
+        <div id="top-sites-container" class="top-sites-container"></div>
+
+        <div id="main-content" class="main-content">
+          <!-- Sections and links will be injected here -->
+        </div>
+
+        <!-- Focus Mode Featured Links -->
+        <div id="focus-featured" class="focus-featured">
+          <!-- Featured links will be injected here in focus mode -->
+        </div>
+      </main>
+
+      <!-- Add Link Modal -->
+      <div id="add-link-modal-container"></div>
+
+      <!-- Floating Widgets Container (Left Side) -->
+      <div id="floating-widgets" class="floating-widgets-container">
+        <!-- Quote Widget -->
+        <div id="quote-widget-floating"></div>
+        <!-- Weather Widget -->
+        <div id="weather-widget-floating"></div>
+        <!-- Timezone Widget -->
+        <div id="timezone-widget-floating"></div>
+        <!-- IP Widget -->
+        <div id="ip-widget"></div>
+      </div>
+
+      <!-- Floating Action Buttons - Vertical layout above settings -->
+      <div class="floating-actions">
+        <!-- Private Unlock Button (discrete) -->
+        <button id="private-unlock-btn" class="floating-btn floating-btn-discrete" title="Unlock Private">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </button>
+
+        <!-- Focus Mode Button -->
+        <button id="focus-mode-btn" class="floating-btn" title="Focus Mode">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="12" r="10" />
+            <circle cx="12" cy="12" r="4" />
+          </svg>
+        </button>
+
+        <!-- Settings Button (always at the bottom) -->
+        <button id="settings-btn" class="floating-btn floating-btn-settings" title="Settings">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Settings Panel -->
+      <div id="settings-panel-container"></div>
+
+      <!-- Photo/Video Credit -->
+      <a id="photo-credit" class="photo-credit hidden" href="#" target="_blank" rel="noopener noreferrer">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+          <circle cx="9" cy="9" r="2"/>
+          <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+        </svg>
+        <span id="credit-name">Photographer</span>
+      </a>
+
+    <!-- Onboarding Overlay -->
+    <div id="onboarding-overlay-container"></div>
+
+    <!-- What's New Modal -->
+    <div id="whats-new-modal-container"></div>
+
+    <!-- Help Modal -->
+    <div id="help-modal-container"></div>
+
+    <!-- Private Password Modal -->
+    <div id="private-password-modal" class="modal-overlay hidden">
+      <div class="modal" style="max-width: 360px;">
+        <div class="modal-header">
+          <h2 id="private-modal-title">Unlock Private Folders</h2>
+          <button id="close-private-modal" class="btn-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6L6 18M6 6L18 18"/>
+            </svg>
+          </button>
+        </div>
+        <div class="form-group">
+          <label for="private-password-input" id="private-password-label">Enter password</label>
+          <input type="password" id="private-password-input" class="input-text" placeholder="••••••••" style="width: 100%;" />
+        </div>
+        <div class="modal-actions">
+          <button id="private-unlock-submit" class="btn-primary" style="width: 100%;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 9.9-1"/>
+            </svg>
+            Unlock
+          </button>
+        </div>
+        <p id="private-password-error" style="color: var(--danger-color); font-size: 0.8rem; margin-top: 0.75rem; display: none; text-align: center;">Incorrect password</p>
+      </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>

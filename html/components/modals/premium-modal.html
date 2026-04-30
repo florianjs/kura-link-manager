@@ -1,0 +1,99 @@
+<div id="premium-modal-overlay" class="modal-overlay hidden">
+  <div class="modal premium-modal">
+    <div class="modal-header">
+      <div>
+        <h2 data-i18n="modals.premium.upgradeToPremium">Upgrade to Premium</h2>
+        <p
+          style="
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+            font-size: 0.9rem;
+          "
+          data-i18n="modals.premium.unlockPotential"
+        >
+          Unlock the full potential of Kura.
+        </p>
+      </div>
+      <button id="close-premium-modal" class="btn-icon">
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path d="M18 6L6 18M6 6L18 18" />
+        </svg>
+      </button>
+    </div>
+    <div class="premium-features-list">
+      <div class="feature-item">
+        <span class="feature-icon">🎨</span>
+        <div class="feature-text">
+          <h3 data-i18n="modals.premium.advancedCustomization">
+            Advanced Customization
+          </h3>
+          <p data-i18n="modals.premium.customFontsEtc">
+            Custom fonts, video backgrounds, and icon packs.
+          </p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">☁️</span>
+        <div class="feature-text">
+          <h3 data-i18n="modals.premium.cloudSync">Cloud Sync (BYOC)</h3>
+          <p data-i18n="modals.premium.syncAcrossDevices">
+            Sync your links across devices using your own cloud.
+          </p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">🚀</span>
+        <div class="feature-text">
+          <h3 data-i18n="modals.premium.workspaces">Workspaces</h3>
+          <p data-i18n="modals.premium.separateDashboards">
+            Create separate dashboards for work and personal life.
+          </p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">🔒</span>
+        <div class="feature-text">
+          <h3 data-i18n="modals.premium.privacyFocus">Privacy & Focus</h3>
+          <p data-i18n="modals.premium.focusModeEtc">
+            Focus mode, password protection, and more.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="premium-pricing">
+      <div class="price-tag">
+        <span class="currency">€</span>
+        <span class="amount">9</span>
+        <span class="period">/ lifetime</span>
+      </div>
+      <p class="price-subtext" data-i18n="modals.premium.payOnce">
+        Pay once, use forever. No subscriptions.
+      </p>
+    </div>
+    <div class="modal-actions" style="flex-direction: column; gap: 0.75rem">
+      <button
+        id="get-premium-btn"
+        class="btn-primary btn-large btn-gold"
+        style="width: 100%"
+        data-i18n="modals.premium.getPremiumLicense"
+      >
+        Get Premium License
+      </button>
+      <button
+        id="close-premium-modal-secondary"
+        class="btn-secondary"
+        style="width: 100%"
+        data-i18n="modals.premium.maybeLater"
+      >
+        Maybe Later
+      </button>
+    </div>
+  </div>
+</div>

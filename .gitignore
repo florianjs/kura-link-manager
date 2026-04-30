@@ -1,0 +1,26 @@
+node_modules/
+node_modules
+
+# Build artifacts (bundles inline secrets — do not commit)
+background.js
+script.js
+style.css
+
+# Release / build artifacts
+web-ext-artifacts/
+release/
+*.zip
+*.xpi
+
+# Internal docs (never push)
+.ignore/
+
+# Local secrets (copy js/config/secrets.example.ts → secrets.ts and fill in)
+js/config/secrets.ts
+
+# Editor / OS
+.DS_Store
+.claude/
+*.swp
+.vscode/
+.idea/

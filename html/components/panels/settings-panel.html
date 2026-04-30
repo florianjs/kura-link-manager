@@ -1,0 +1,856 @@
+<!-- Settings Panel -->
+<div id="settings-panel" class="settings-panel">
+
+  <!-- Header -->
+  <div class="settings-header">
+    <h2 data-i18n="panels.settings.settings">Settings</h2>
+    <button id="close-settings-btn" class="icon-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 6L6 18M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Tab Navigation -->
+  <nav class="settings-tabs">
+    <button class="settings-tab active" data-section="section-display">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="3" width="20" height="14" rx="2"/>
+        <line x1="8" y1="21" x2="16" y2="21"/>
+        <line x1="12" y1="17" x2="12" y2="21"/>
+      </svg>
+      <span data-i18n="panels.settings.display">Display</span>
+    </button>
+    <button class="settings-tab" data-section="section-background">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="2"/>
+        <circle cx="8.5" cy="8.5" r="1.5"/>
+        <polyline points="21,15 16,10 5,21"/>
+      </svg>
+      <span>Photo</span>
+    </button>
+    <button class="settings-tab" data-section="section-widgets">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="7"/>
+        <rect x="14" y="3" width="7" height="7"/>
+        <rect x="14" y="14" width="7" height="7"/>
+        <rect x="3" y="14" width="7" height="7"/>
+      </svg>
+      <span data-i18n="panels.settings.widgets">Widgets</span>
+    </button>
+    <button class="settings-tab" data-section="section-data">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="12" cy="5" rx="9" ry="3"/>
+        <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+        <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+      </svg>
+      <span data-i18n="panels.settings.data">Data</span>
+    </button>
+    <button class="settings-tab" data-section="section-backup">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20,16 20,20 4,20 4,16"/>
+        <polyline points="8,12 12,8 16,12"/>
+        <line x1="12" y1="8" x2="12" y2="20"/>
+      </svg>
+      <span>Backup</span>
+    </button>
+    <button class="settings-tab" data-section="section-private-folders">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+      </svg>
+      <span>Privacy</span>
+    </button>
+    <button class="settings-tab" data-section="section-ai">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="13,2 3,14 12,14 11,22 21,10 12,10"/>
+      </svg>
+      <span>AI</span>
+    </button>
+  </nav>
+
+  <!-- Settings Content -->
+  <div class="settings-content">
+
+    <!-- ==================== SECTION: DISPLAY ==================== -->
+    <details id="section-display" class="settings-section-collapsible active" open>
+      <summary class="settings-section-header" aria-hidden="true">
+        <div class="section-header-content">
+          <svg class="section-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2"/>
+            <line x1="8" y1="21" x2="16" y2="21"/>
+            <line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+          <span class="section-title" data-i18n="panels.settings.display">Display</span>
+        </div>
+        <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6,9 12,15 18,9"/>
+        </svg>
+      </summary>
+      <div class="settings-section-content">
+
+        <div class="settings-group">
+          <p class="settings-group-label">Layout</p>
+
+          <!-- Icon Size -->
+          <div class="setting-item">
+            <label data-i18n="panels.settings.iconSize">Icon Size</label>
+            <div class="segmented-control">
+              <input type="radio" name="icon-size" value="xxs" id="size-xxs" />
+              <label for="size-xxs" data-i18n="panels.settings.xxs">XXS</label>
+              <input type="radio" name="icon-size" value="xs" id="size-xs" />
+              <label for="size-xs" data-i18n="panels.settings.xs">XS</label>
+              <input type="radio" name="icon-size" value="small" id="size-small" />
+              <label for="size-small" data-i18n="panels.settings.small">S</label>
+              <input type="radio" name="icon-size" value="medium" id="size-medium" checked />
+              <label for="size-medium" data-i18n="panels.settings.medium">M</label>
+              <input type="radio" name="icon-size" value="large" id="size-large" />
+              <label for="size-large" data-i18n="panels.settings.large">L</label>
+            </div>
+          </div>
+
+          <!-- View Mode -->
+          <div class="setting-item">
+            <label>View Mode</label>
+            <div class="segmented-control">
+              <input type="radio" name="view-mode" value="grid" id="view-mode-grid" checked />
+              <label for="view-mode-grid">Grid</label>
+              <input type="radio" name="view-mode" value="tree" id="view-mode-tree" />
+              <label for="view-mode-tree">Tree</label>
+            </div>
+            <p class="setting-description">Tree: hierarchical sidebar-style view of all folders</p>
+          </div>
+
+          <!-- Section Layout -->
+          <div class="setting-item" id="section-layout-control">
+            <label data-i18n="panels.settings.sectionLayout">Section Layout</label>
+            <div class="segmented-control">
+              <input type="radio" name="section-layout" value="grid" id="layout-grid" checked />
+              <label for="layout-grid" data-i18n="panels.settings.grid">Grid</label>
+              <input type="radio" name="section-layout" value="scroll" id="layout-scroll" />
+              <label for="layout-scroll" data-i18n="panels.settings.scroll">Scroll</label>
+            </div>
+          </div>
+
+          <!-- UI Style -->
+          <div class="setting-item">
+            <label>UI Style</label>
+            <div class="segmented-control">
+              <input type="radio" name="ui-style" value="compact" id="ui-style-compact" checked />
+              <label for="ui-style-compact">Pro</label>
+              <input type="radio" name="ui-style" value="default" id="ui-style-default" />
+              <label for="ui-style-default">Classic</label>
+            </div>
+            <p class="setting-description">Classic: Traditional layout with visible titles</p>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <p class="settings-group-label">Appearance</p>
+
+          <!-- Show Titles -->
+          <div class="setting-item setting-item-inline">
+            <label for="show-titles" data-i18n="panels.settings.showTitles">Show Titles</label>
+            <label class="switch">
+              <input type="checkbox" id="show-titles" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <!-- Card Style -->
+          <div class="setting-item">
+            <label data-i18n="panels.settings.cardStyle">Card Style</label>
+            <div class="segmented-control">
+              <input type="radio" name="card-style" value="none" id="card-none" checked />
+              <label for="card-none" data-i18n="panels.settings.none">None</label>
+              <input type="radio" name="card-style" value="dark" id="card-dark" />
+              <label for="card-dark" data-i18n="panels.settings.dark">Dark</label>
+              <input type="radio" name="card-style" value="light" id="card-light" />
+              <label for="card-light" data-i18n="panels.settings.light">Light</label>
+              <input type="radio" name="card-style" value="glass" id="card-glass" />
+              <label for="card-glass">Glass</label>
+              <input type="radio" name="card-style" value="auto" id="card-auto" />
+              <label for="card-auto" data-i18n="panels.settings.auto">Auto</label>
+            </div>
+          </div>
+
+          <!-- Card Opacity (shown for Dark/Light/Auto modes) -->
+          <div id="card-opacity-control" class="setting-item" style="display: none">
+            <div class="slider-label">
+              <label for="card-opacity" data-i18n="panels.settings.cardOpacity">Card Opacity</label>
+              <span id="card-opacity-value" class="slider-value">75%</span>
+            </div>
+            <input type="range" id="card-opacity" min="20" max="100" value="75" class="range-slider" />
+          </div>
+        </div>
+
+      </div>
+    </details>
+
+    <!-- ==================== SECTION: BACKGROUND ==================== -->
+    <details id="section-background" class="settings-section-collapsible" open>
+      <summary class="settings-section-header" aria-hidden="true">
+        <div class="section-header-content">
+          <svg class="section-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <polyline points="21,15 16,10 5,21"/>
+          </svg>
+          <span class="section-title" data-i18n="panels.settings.background">Background</span>
+        </div>
+        <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6,9 12,15 18,9"/>
+        </svg>
+      </summary>
+      <div class="settings-section-content">
+
+        <div class="settings-group">
+          <p class="settings-group-label">Source</p>
+
+          <!-- Background Type Selector -->
+          <div class="setting-item">
+            <label data-i18n="panels.settings.backgroundType">Type</label>
+            <div class="segmented-control">
+              <input type="radio" name="bg-type" value="preset" id="bg-preset" checked />
+              <label for="bg-preset" data-i18n="panels.settings.presets">Presets</label>
+              <input type="radio" name="bg-type" value="unsplash" id="bg-unsplash" />
+              <label for="bg-unsplash" data-i18n="panels.settings.unsplash">Unsplash</label>
+              <input type="radio" name="bg-type" value="video" id="bg-video-type" />
+              <label for="bg-video-type" data-i18n="panels.settings.video">Video</label>
+            </div>
+          </div>
+
+          <!-- Preset Options -->
+          <div id="preset-options" class="preset-grid">
+            <!-- Presets injected by JS -->
+          </div>
+
+          <!-- Unsplash Options -->
+          <div id="unsplash-options" style="display: none">
+            <p class="setting-description" style="margin-bottom: 0.75rem">
+              Beautiful photos from our curated Unsplash collection change every 6 hours. Click the button to get a new one instantly.
+            </p>
+            <button id="new-unsplash-btn" class="btn-primary btn-full-width">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M23 4v6h-6"/>
+                <path d="M1 20v-6h6"/>
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+              </svg>
+              New Image
+            </button>
+            <div class="settings-subsection">
+              <label class="settings-subsection-label">Import Collection</label>
+              <div class="input-with-button">
+                <input type="text" id="unsplash-collection-input" class="setting-input" placeholder="Unsplash Collection URL" />
+                <button id="import-collection-btn" class="btn-secondary btn-compact" title="Import">Import</button>
+              </div>
+              <p id="collection-status" class="setting-description">Enter a collection URL (e.g. unsplash.com/collections/...)</p>
+              <button id="reset-collection-btn" class="btn-secondary btn-full-width btn-sm" style="margin-top: 0.5rem; display: none">
+                Reset to Default Collection
+              </button>
+            </div>
+          </div>
+
+          <!-- Video Background Options (Premium) -->
+          <div id="video-options" style="display: none">
+            <p class="setting-description" style="margin-bottom: 0.75rem">
+              A random video from our curated collection plays automatically and changes every 2 hours.
+            </p>
+            <button id="new-video-btn" class="btn-primary btn-full-width">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M23 4v6h-6"/>
+                <path d="M1 20v-6h6"/>
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+              </svg>
+              New Video
+            </button>
+            <div id="current-video-info" class="video-info" style="display: none">
+              <span>Video by: </span>
+              <span id="current-video-author"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Blur & Brightness Controls (shown for Unsplash & Video) -->
+        <div id="bg-effects-controls" class="bg-effects-controls settings-group">
+          <p class="settings-group-label">Effects</p>
+          <div class="slider-item">
+            <div class="slider-label">
+              <label for="bg-blur" data-i18n="panels.settings.blur">Blur</label>
+              <span id="bg-blur-value" class="slider-value">0px</span>
+            </div>
+            <input type="range" id="bg-blur" min="0" max="20" value="0" class="range-slider" />
+          </div>
+          <div class="slider-item">
+            <div class="slider-label">
+              <label for="bg-brightness" data-i18n="panels.settings.brightness">Brightness</label>
+              <span id="bg-brightness-value" class="slider-value">100%</span>
+            </div>
+            <input type="range" id="bg-brightness" min="20" max="100" value="100" class="range-slider" />
+          </div>
+        </div>
+
+        <input type="hidden" id="video-blur" value="0" />
+        <input type="hidden" id="video-brightness" value="100" />
+
+      </div>
+    </details>
+
+    <!-- ==================== SECTION: WIDGETS ==================== -->
+    <details id="section-widgets" class="settings-section-collapsible" open>
+      <summary class="settings-section-header" aria-hidden="true">
+        <div class="section-header-content">
+          <svg class="section-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7"/>
+            <rect x="14" y="3" width="7" height="7"/>
+            <rect x="14" y="14" width="7" height="7"/>
+            <rect x="3" y="14" width="7" height="7"/>
+          </svg>
+          <span class="section-title" data-i18n="panels.settings.widgets">Widgets</span>
+        </div>
+        <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6,9 12,15 18,9"/>
+        </svg>
+      </summary>
+      <div class="settings-section-content">
+
+        <div class="settings-group">
+          <p class="settings-group-label">Position & Size</p>
+
+          <!-- Widget Location -->
+          <div class="setting-item">
+            <label>Widget Location</label>
+            <div class="segmented-control">
+              <input type="radio" name="widget-location" value="left" id="widget-location-left" />
+              <label for="widget-location-left">Left</label>
+              <input type="radio" name="widget-location" value="header" id="widget-location-header" />
+              <label for="widget-location-header">Header</label>
+            </div>
+          </div>
+
+          <!-- Widget Size -->
+          <div class="setting-item">
+            <label>Widget Size</label>
+            <div class="segmented-control">
+              <input type="radio" name="widget-size" value="small" id="widget-size-small" />
+              <label for="widget-size-small">S</label>
+              <input type="radio" name="widget-size" value="medium" id="widget-size-medium" />
+              <label for="widget-size-medium">M</label>
+              <input type="radio" name="widget-size" value="large" id="widget-size-large" />
+              <label for="widget-size-large">L</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-group widget-subsection">
+          <p class="settings-group-label">Active Widgets</p>
+
+          <!-- Daily Quote -->
+          <div class="setting-item setting-item-inline">
+            <label for="show-quotes" data-i18n="panels.settings.showDailyQuote">Daily Quote</label>
+            <label class="switch">
+              <input type="checkbox" id="show-quotes" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <!-- Weather -->
+          <div class="setting-item setting-item-inline">
+            <label for="weather-enabled" data-i18n="panels.settings.weather">Weather</label>
+            <label class="switch">
+              <input type="checkbox" id="weather-enabled" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <!-- IP Widget -->
+          <div class="setting-item setting-item-inline">
+            <label for="ip-widget-enabled">IP Widget</label>
+            <label class="switch">
+              <input type="checkbox" id="ip-widget-enabled" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <!-- Timezone Widget -->
+          <div class="setting-item setting-item-inline" id="timezone-widget-setting">
+            <label for="timezone-widget-enabled">Timezone Widget</label>
+            <label class="switch">
+              <input type="checkbox" id="timezone-widget-enabled" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <!-- Latest Added -->
+          <div class="setting-item setting-item-inline">
+            <label for="show-latest-added">Latest Added</label>
+            <label class="switch">
+              <input type="checkbox" id="show-latest-added" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div id="latest-added-count-row" class="setting-item" style="display: none; flex-direction: column; align-items: flex-start; gap: 0.4rem">
+            <label class="setting-label" for="latest-added-count">Number of links to show</label>
+            <input type="number" id="latest-added-count" class="setting-input" min="1" max="20" value="5" style="width: 5rem" />
+          </div>
+
+          <!-- Top Sites (hidden until available) -->
+          <div class="setting-item setting-item-inline" id="top-sites-setting" style="display: none">
+            <label for="show-top-sites" data-i18n="panels.settings.topSites">Top Sites</label>
+            <label class="switch">
+              <input type="checkbox" id="show-top-sites" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Weather Settings (shown when weather is enabled) -->
+        <div id="weather-settings-content" class="widget-options settings-group">
+          <p class="settings-group-label">Weather Settings</p>
+          <div class="setting-item">
+            <label data-i18n="panels.settings.unit">Temperature Unit</label>
+            <div class="segmented-control">
+              <input type="radio" name="weather-unit" value="celsius" id="unit-celsius" />
+              <label for="unit-celsius" data-i18n="panels.settings.celsius">°C</label>
+              <input type="radio" name="weather-unit" value="fahrenheit" id="unit-fahrenheit" />
+              <label for="unit-fahrenheit" data-i18n="panels.settings.fahrenheit">°F</label>
+            </div>
+          </div>
+          <div class="input-with-button">
+            <input type="text" id="weather-location-input" class="setting-input" placeholder="Search City (e.g. London)" />
+            <button id="weather-search-btn" class="btn-icon" title="Search">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.35-4.35"/>
+              </svg>
+            </button>
+          </div>
+          <div id="weather-search-results" class="search-results"></div>
+          <div id="current-weather-location" class="current-location-display"></div>
+        </div>
+
+        <div class="settings-group">
+          <p class="settings-group-label" data-i18n="panels.settings.worldClocks">World Clocks</p>
+          <div id="clock-list" class="clock-list"></div>
+          <div class="input-with-button">
+            <input type="text" id="timezone-input" list="timezones" class="setting-input" placeholder="Select Timezone" />
+            <datalist id="timezones"></datalist>
+            <button id="add-clock-btn" class="btn-primary btn-compact">Add</button>
+          </div>
+        </div>
+
+      </div>
+    </details>
+
+    <!-- ==================== SECTION: DATA ==================== -->
+    <details id="section-data" class="settings-section-collapsible" open>
+      <summary class="settings-section-header" aria-hidden="true">
+        <div class="section-header-content">
+          <svg class="section-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17,8 12,3 7,8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          <span class="section-title" data-i18n="panels.settings.data">Data</span>
+        </div>
+        <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6,9 12,15 18,9"/>
+        </svg>
+      </summary>
+      <div class="settings-section-content">
+
+        <div class="settings-group">
+          <p class="settings-group-label">Transfer</p>
+
+          <!-- Export / Import -->
+          <div class="setting-item">
+            <label data-i18n="panels.settings.exportImport">Export / Import</label>
+            <div class="button-group">
+              <button id="export-data-btn" class="btn-secondary btn-with-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7,10 12,15 17,10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                <span data-i18n="panels.settings.export">Export</span>
+              </button>
+              <button id="import-data-btn" class="btn-secondary btn-with-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="17,8 12,3 7,8"/>
+                  <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+                <span data-i18n="panels.settings.import">Import</span>
+              </button>
+              <input type="file" id="import-data-input" accept=".json" style="display: none" />
+            </div>
+          </div>
+
+          <!-- Import Browser Bookmarks -->
+          <div class="setting-item">
+            <button id="import-bookmarks-btn" class="btn-secondary btn-full-width btn-with-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+              </svg>
+              <span data-i18n="panels.settings.importBookmarks">Import Browser Bookmarks</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <p class="settings-group-label" data-i18n="panels.settings.quickSave">Quick Save</p>
+          <p class="setting-description">
+            Choose where links are saved when you click the extension icon while browsing.
+          </p>
+          <select id="quick-save-folder" class="setting-select" style="margin-top: 0.5rem">
+            <option value="">Root (default)</option>
+            <!-- Folders will be added dynamically -->
+          </select>
+        </div>
+
+      </div>
+    </details>
+
+    <!-- ==================== SECTION: BACKUP & SYNC ==================== -->
+    <details id="section-backup" class="settings-section-collapsible" open>
+      <summary class="settings-section-header" aria-hidden="true">
+        <div class="section-header-content">
+          <svg class="section-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+            <polyline points="17,21 17,13 7,13 7,21"/>
+            <polyline points="7,3 7,8 15,8"/>
+          </svg>
+          <span class="section-title" data-i18n="panels.settings.synchronization">Backup & Sync</span>
+        </div>
+        <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6,9 12,15 18,9"/>
+        </svg>
+      </summary>
+      <div class="settings-section-content">
+
+        <!-- Local File Backup -->
+        <div class="backup-method settings-group">
+          <label class="backup-method-header">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+            </svg>
+            Local File
+          </label>
+          <p class="setting-description">Save your backup as a JSON file on your computer.</p>
+          <div class="backup-actions">
+            <button id="local-save-btn" class="btn-secondary btn-with-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7,10 12,15 17,10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download
+            </button>
+            <button id="local-restore-btn" class="btn-secondary btn-with-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17,8 12,3 7,8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              Restore
+            </button>
+            <input type="file" id="local-restore-input" accept=".json" style="display: none" />
+          </div>
+        </div>
+
+        <!-- Auto-Backup (Premium) -->
+        <div id="auto-backup-section" class="backup-method settings-group">
+          <label class="backup-method-header">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12,6 12,12 16,14"/>
+            </svg>
+            Auto Backup
+          </label>
+          <p class="setting-description">Automatically save backups at regular intervals.</p>
+
+          <div id="auto-backup-settings" style="display: none">
+            <div class="setting-item setting-item-inline" style="margin-top: 0.625rem">
+              <label for="auto-backup-toggle">Enable</label>
+              <label class="switch">
+                <input type="checkbox" id="auto-backup-toggle" />
+                <span class="slider round"></span>
+              </label>
+            </div>
+            <div id="auto-backup-interval-container" style="display: none">
+              <div class="setting-item">
+                <label>Interval</label>
+                <div class="segmented-control">
+                  <input type="radio" name="auto-backup-interval" value="1" id="backup-1h" />
+                  <label for="backup-1h">1h</label>
+                  <input type="radio" name="auto-backup-interval" value="6" id="backup-6h" />
+                  <label for="backup-6h">6h</label>
+                  <input type="radio" name="auto-backup-interval" value="12" id="backup-12h" />
+                  <label for="backup-12h">12h</label>
+                  <input type="radio" name="auto-backup-interval" value="24" id="backup-24h" checked />
+                  <label for="backup-24h">24h</label>
+                </div>
+              </div>
+              <p id="last-auto-backup-status" class="setting-description">Last auto-backup: Never</p>
+            </div>
+          </div>
+
+          <div id="auto-backup-premium-gate">
+            <button id="enable-auto-backup-btn" class="btn-secondary btn-full-width btn-with-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+              Unlock with Premium
+            </button>
+          </div>
+        </div>
+
+        <!-- GitHub Gist -->
+        <div class="backup-method settings-group">
+          <label class="backup-method-header">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+            </svg>
+            GitHub Gist
+          </label>
+          <p class="setting-description">Auto-sync to a private GitHub Gist.</p>
+
+          <div id="github-settings" style="display: none">
+            <div class="setting-item" style="margin-top: 0.625rem">
+              <input type="password" id="github-token" class="setting-input" placeholder="GitHub Token (ghp_...)" />
+              <p class="setting-description" style="margin-top: 0.25rem">
+                <a href="https://github.com/settings/tokens/new?scopes=gist&description=Kura%20Backup" target="_blank" class="link-accent">
+                  Create token with 'gist' scope →
+                </a>
+              </p>
+            </div>
+            <div class="setting-item setting-item-inline">
+              <label>Auto-Sync on Startup</label>
+              <label class="switch">
+                <input type="checkbox" id="auto-sync-toggle" />
+                <span class="slider round"></span>
+              </label>
+            </div>
+            <div class="backup-actions">
+              <button id="sync-now-btn" class="btn-primary">Sync Now</button>
+              <button id="restore-btn" class="btn-secondary">Restore from Gist</button>
+            </div>
+            <p id="sync-status" class="setting-description">Last synced: Never</p>
+          </div>
+
+          <div id="github-toggle-container">
+            <button id="enable-github-btn" class="btn-secondary btn-full-width" style="margin-top: 0.625rem">
+              Enable GitHub Sync
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </details>
+
+    <!-- ==================== SECTION: PRIVATE FOLDERS ==================== -->
+    <details id="section-private-folders" class="settings-section-collapsible" open>
+      <summary class="settings-section-header" aria-hidden="true">
+        <div class="section-header-content">
+          <svg class="section-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          <span class="section-title" data-i18n="panels.settings.privateFolders">Private Folders</span>
+        </div>
+        <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6,9 12,15 18,9"/>
+        </svg>
+      </summary>
+      <div class="settings-section-content" id="private-folders-settings">
+
+        <div class="settings-group">
+          <p class="settings-group-label">Encryption</p>
+          <p class="setting-description" data-i18n="panels.settings.privateFoldersDescription">
+            Set a password to unlock your private folders. Private folders are completely hidden until unlocked.
+          </p>
+
+          <!-- Zero-Knowledge Warning -->
+          <div class="setting-warning" style="margin-top: 0.625rem">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="warning-icon">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+              <line x1="12" y1="9" x2="12" y2="13"/>
+              <line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            <div>
+              <p class="warning-title" data-i18n="panels.settings.zeroKnowledgeTitle">Zero-Knowledge Encryption</p>
+              <p class="warning-text" data-i18n="panels.settings.zeroKnowledgeText">
+                Your password is <strong>never stored</strong>. If you lose your password, you lose your encrypted data forever.
+              </p>
+            </div>
+          </div>
+
+          <div class="setting-item" id="private-password-settings-inner" style="margin-top: 0.75rem">
+            <label data-i18n="panels.settings.privatePassword">Password</label>
+            <div class="input-with-actions">
+              <input type="password" id="private-password-setting" placeholder="Set password" class="setting-input" data-i18n-placeholder="panels.settings.setPassword" />
+              <button id="toggle-password-visibility" class="btn-icon" title="Show/Hide">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+              <button id="save-private-password" class="btn-primary btn-compact" data-i18n="panels.settings.save">Save</button>
+            </div>
+            <p id="private-password-status" class="setting-description" style="margin-top: 0.5rem; display: none"></p>
+          </div>
+        </div>
+
+      </div>
+    </details>
+
+    <!-- ==================== SECTION: AI CLASSIFICATION ==================== -->
+    <details id="section-ai" class="settings-section-collapsible" open>
+      <summary class="settings-section-header" aria-hidden="true">
+        <div class="section-header-content">
+          <svg class="section-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a4 4 0 0 1 4 4v1h1a3 3 0 0 1 0 6h-1v1a4 4 0 0 1-8 0v-1H7a3 3 0 0 1 0-6h1V6a4 4 0 0 1 4-4z"/>
+            <circle cx="12" cy="12" r="1"/>
+          </svg>
+          <span class="section-title">AI Classification</span>
+        </div>
+        <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6,9 12,15 18,9"/>
+        </svg>
+      </summary>
+      <div class="settings-section-content">
+
+        <div class="settings-group">
+          <p class="settings-group-label">Configuration</p>
+          <p class="setting-description">
+            When enabled, clicking the toolbar button will automatically suggest the best folder for each saved link using an AI model via OpenRouter.
+          </p>
+          <!-- Enable toggle -->
+          <div class="setting-item setting-item-inline" style="margin-top: 0.625rem">
+            <label for="ai-classification-toggle">Enable AI classification</label>
+            <label class="switch">
+              <input type="checkbox" id="ai-classification-toggle" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- API key + model (only visible when enabled) -->
+        <div id="ai-settings-content" style="display: none">
+
+          <div class="settings-group">
+            <p class="settings-group-label">API Key</p>
+            <p class="setting-description">
+              Get your key at <strong>openrouter.ai/keys</strong>. Stored locally, never sent anywhere except OpenRouter.
+            </p>
+            <div class="input-with-button" style="margin-top: 0.5rem">
+              <input type="password" id="openrouter-api-key" class="setting-input" placeholder="sk-or-..." style="font-family: monospace; font-size: 0.75rem" />
+              <button id="toggle-openrouter-key-visibility" class="btn-icon" title="Show / hide key">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.75rem; margin-top: 0.5rem">
+              <button id="save-openrouter-key-btn" class="btn-primary btn-compact">Save key</button>
+              <span id="openrouter-key-status" class="setting-description" style="opacity: 0; transition: opacity 0.4s"></span>
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <p class="settings-group-label">Model</p>
+            <p class="setting-description">
+              Enter any OpenRouter model ID (e.g. <code>openai/gpt-4o-mini</code>, <code>google/gemini-flash-1.5</code>). Browse models at <strong>openrouter.ai/models</strong>.
+            </p>
+            <input type="text" id="ai-model-input" class="setting-input" placeholder="openrouter/free" style="margin-top: 0.5rem; font-family: monospace; font-size: 0.75rem" />
+          </div>
+
+          <div class="settings-group">
+            <p class="settings-group-label">Batch Sort</p>
+            <p class="setting-description">
+              AI will classify all your bookmarks into folders and enrich them with tags &amp; descriptions in one batch.
+            </p>
+            <button id="ai-sort-all-btn" class="btn-primary btn-compact" style="margin-top: 0.5rem">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 0.35rem">
+                <path d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 0 0 6.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 0 0 6.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/>
+              </svg>
+              Sort all links
+            </button>
+            <div id="ai-sort-progress" style="display: none; width: 100%; margin-top: 0.5rem">
+              <div class="ai-sort-progress-bar-wrap">
+                <div id="ai-sort-progress-bar" class="ai-sort-progress-bar"></div>
+              </div>
+              <p id="ai-sort-progress-msg" class="setting-description" style="margin-top: 0.4rem"></p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </details>
+
+    <!-- ==================== SECTION: ABOUT ==================== -->
+    <details id="section-about" class="settings-section-collapsible" open>
+      <summary class="settings-section-header" aria-hidden="true">
+        <div class="section-header-content">
+          <svg class="section-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="16" x2="12" y2="12"/>
+            <line x1="12" y1="8" x2="12.01" y2="8"/>
+          </svg>
+          <span class="section-title">About</span>
+        </div>
+        <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6,9 12,15 18,9"/>
+        </svg>
+      </summary>
+      <div class="settings-section-content">
+
+        <div class="settings-group">
+          <p class="settings-group-label">Kura</p>
+          <p class="setting-description">
+            Created by
+            <a href="https://florianargaud.com/en" target="_blank" rel="noopener noreferrer">Florian</a>.
+            Open source on
+            <a href="https://github.com/florianjs/kura-link-manager" target="_blank" rel="noopener noreferrer">GitHub</a>
+            — issues, contributions and stars welcome.
+          </p>
+          <div style="display: flex; gap: 0.5rem; margin-top: 0.625rem; flex-wrap: wrap;">
+            <a href="https://github.com/florianjs/kura-link-manager" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-compact" style="display: inline-flex; align-items: center; gap: 0.4rem; text-decoration: none;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.69-3.87-1.36-3.87-1.36-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.24 3.34.95.1-.74.4-1.24.72-1.53-2.55-.29-5.24-1.27-5.24-5.65 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.17.91-.25 1.89-.38 2.86-.38.97 0 1.95.13 2.86.38 2.18-1.48 3.14-1.17 3.14-1.17.62 1.58.23 2.75.11 3.04.74.8 1.18 1.82 1.18 3.07 0 4.39-2.69 5.36-5.25 5.64.41.36.78 1.06.78 2.13v3.16c0 .31.21.68.8.56C20.71 21.39 24 17.08 24 12 24 5.73 18.27.5 12 .5z"/>
+              </svg>
+              GitHub
+            </a>
+            <a href="https://florianargaud.com/en" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-compact" style="display: inline-flex; align-items: center; gap: 0.4rem; text-decoration: none;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+              </svg>
+              florianargaud.com
+            </a>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <p class="settings-group-label">Version</p>
+          <p class="setting-description" id="about-version">1.4.1</p>
+        </div>
+
+      </div>
+    </details>
+
+    <!-- Footer -->
+    <div class="settings-footer">
+      <p>
+        A project by
+        <a href="https://florianargaud.com/en" target="_blank" rel="noopener noreferrer">florianargaud.com</a>
+        ·
+        <a href="https://github.com/florianjs/kura-link-manager" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
+    </div>
+
+  </div>
+</div>
