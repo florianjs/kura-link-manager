@@ -23,13 +23,78 @@ There is no test suite. Type-check with `npm run typecheck` to catch errors.
 When asked to compile/release a new version, **always** bump the version AND produce both ZIPs (extension + source) — Firefox AMO submission requires both. Steps in order:
 
 1. **Determine version bump** (ask if not specified): Major / Minor / Bug fix → update `"version"` in both `manifest.json` and `package.json`, and `WHATS_NEW_VERSION` in `js/ui/WhatsNew.ts`.
-2. **Update What's New** — edit `html/components/modals/whats-new-modal.html`: update the version label and replace feature entries with what changed in this release (keep previous notable features below new ones).
-3. **Type-check** — `npm run typecheck` must pass with 0 errors before building.
+2. **Update What's New** — edit `html/components/modals/whats-new-modal.html`: update the version label and prepend new feature entries (keep previous notable features below the new ones).
+3. **Type-check** — `npm run typecheck` must pass with 0 errors before building. If `@types/chrome` is missing, run `npm install` first.
 4. **Build extension ZIP** — `npm run build` produces the signed extension ZIP in `web-ext-artifacts/` (the artifact uploaded to AMO).
-5. **Build source ZIP** — required by Firefox AMO for review. Zip the repo excluding `node_modules/`, `web-ext-artifacts/`, and `.git/`: `zip -r web-ext-artifacts/kura-source-<version>.zip . --exclude "node_modules/*" --exclude "web-ext-artifacts/*" --exclude ".git/*"`.
+5. **Build source ZIP** — required by Firefox AMO for review. Must include `js/config/secrets.ts` so reviewers can rebuild, must exclude git/editor/build dirs:
+   ```bash
+   zip -r web-ext-artifacts/kura-source-<version>.zip . \
+     --exclude "node_modules/*" --exclude "web-ext-artifacts/*" \
+     --exclude ".git/*" --exclude ".claude/*" --exclude ".ignore/*" \
+     --exclude ".DS_Store" --exclude "**/.DS_Store"
+   ```
 6. **Short description** — write a concise English release note (2–4 bullet points) summarising what changed.
+7. **Tag + GitHub release** — see "Git workflow & releasing on GitHub" below. Always cut the tag *after* both ZIPs build successfully so the release assets match the tagged commit.
 
 **AMO linter rule:** never assign to `innerHTML` directly — always use the `setHTML()` helper from `js/utils/domUtils.ts`, which uses DOMParser + `replaceChildren` to satisfy the Firefox Add-on linter.
+
+## Git workflow & releasing on GitHub
+
+**Repo:** https://github.com/florianjs/kura-link-manager (public, default branch `main`).
+
+### What MUST stay out of git
+
+These paths are gitignored — never commit, never `git add -f`:
+
+- `js/config/secrets.ts` — contains the real Pexels API key. Template is `js/config/secrets.example.ts` (committed).
+- `script.js`, `style.css`, `background.js` — bundle outputs, contain inlined secrets.
+- `web-ext-artifacts/`, `release/`, `*.zip`, `*.xpi` — release artifacts (attach via `gh release create` instead).
+- `node_modules/`, `.DS_Store`, `.vscode/`, `.idea/`, `*.swp`.
+- `.claude/` — local Claude Code settings.
+- `.ignore/` — internal docs / scratch (formerly `documentation/`); never push.
+
+Before the first push of any session, run `git check-ignore .ignore/ .claude/ js/config/secrets.ts script.js style.css background.js node_modules/ web-ext-artifacts/` and confirm every path echoes back. Then `git ls-files --others --exclude-standard | xargs grep -l <known-key-fragment>` to be sure the Pexels key isn't sitting in a tracked file. If anything leaks, fix `.gitignore` *before* committing — never rely on a follow-up "remove the secret" commit (the value remains in history).
+
+### Routine commit + push
+
+```bash
+git add <specific files>          # avoid `git add -A`; review what gets staged
+git commit -m "<conventional message>"
+git push origin main
+```
+
+Co-author the commit when work is done with Claude:
+```
+Co-Authored-By: Claude <noreply@anthropic.com>
+```
+
+### Tagging + publishing a release
+
+After step 6 of the release flow, the working tree should be clean and both ZIPs should sit in `web-ext-artifacts/`. Then:
+
+```bash
+# 1. Commit the version bump if not already done
+git add manifest.json package.json js/ui/WhatsNew.ts html/components/modals/whats-new-modal.html
+git commit -m "Release 1.x.y"
+git push origin main
+
+# 2. Annotated tag matching the version
+git tag -a v1.x.y -m "Kura 1.x.y"
+git push origin v1.x.y
+
+# 3. GitHub release with both ZIPs attached
+gh release create v1.x.y \
+  web-ext-artifacts/kura_-_link_manager-1.x.y.zip \
+  web-ext-artifacts/kura-source-1.x.y.zip \
+  --title "Kura 1.x.y" \
+  --notes "<release notes — same bullets as the AMO description>"
+```
+
+Conventions:
+- Tag format is `v<semver>` (lowercase `v`, no spaces). The version inside it must match `manifest.json` exactly.
+- Always attach **both** ZIPs to the GitHub release: the extension build (`kura_-_link_manager-<version>.zip`) and the source bundle (`kura-source-<version>.zip`). They are separate uploads on AMO too, and users / reviewers fetch them from the GitHub release page.
+- Release notes on GitHub should mirror the What's New modal entries plus a short "Building from source" snippet pointing at `cp js/config/secrets.example.ts js/config/secrets.ts && npm install && npm run build`.
+- Never `git push --force` to `main` and never force-push a tag that has already been published — cut a new patch version instead.
 
 ## Architecture
 
